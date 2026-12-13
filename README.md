@@ -8,17 +8,16 @@ they're ready to upload to LRCLIB.
 
 ```
 lyrics/
-  isrc/<ISRC>.lrc
-  spotify/<spotify track id>.lrc
+  <spotify track id>.lrc
 ```
 
-Use `isrc/` whenever you know the song's ISRC, the standard code for a recording
-(e.g. `FR9W12242378`, uppercase with no hyphens). It's the same on every release, and
-Spotify's Web API returns it as `external_ids.isrc`.
+Each file is named by the song's Spotify track ID, the part after `spotify:track:`.
+For example, `3uVXrgObuBcBMUOsvwQtob.lrc` is
+`https://open.spotify.com/track/3uVXrgObuBcBMUOsvwQtob`.
 
-`spotify/` is the fallback, named by the part after `spotify:track:`. A recording can
-have several track IDs, and Spotify's desktop app and Web API don't always report the
-same one, so a file here can be missed.
+Use the ID that Spotify's Web API says is playing. A recording can have several track
+IDs, and the desktop app's links don't always have the one that plays;
+[spt-dl](https://github.com/belambert/spt-dl) names its recordings by the right one.
 
 Files are [LRC](https://en.wikipedia.org/wiki/LRC_(file_format)): one
 `[mm:ss.xx] text` line per lyric line. Metadata tags such as `[ti:...]`, `[ar:...]`
@@ -26,12 +25,11 @@ Files are [LRC](https://en.wikipedia.org/wiki/LRC_(file_format)): one
 
 ## Use
 
-The lyrics app checks this repo before LRCLIB, by fetching these in order:
+The lyrics app checks this repo before LRCLIB, by fetching
 
-    https://raw.githubusercontent.com/belambert/lrc-lyrics/main/lyrics/isrc/<ISRC>.lrc
-    https://raw.githubusercontent.com/belambert/lrc-lyrics/main/lyrics/spotify/<spotify track id>.lrc
+    https://raw.githubusercontent.com/belambert/lrc-lyrics/main/lyrics/<spotify track id>.lrc
 
-To add a song, commit its `.lrc` file under `lyrics/isrc/` or `lyrics/spotify/`. GitHub's raw file cache can
+To add a song, commit its `.lrc` file under `lyrics/`. GitHub's raw file cache can
 take a few minutes to serve a new or changed file.
 
 Lyrics are copyrighted. They're shared here for personal use.
